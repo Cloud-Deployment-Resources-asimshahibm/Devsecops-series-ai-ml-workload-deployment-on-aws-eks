@@ -1,9 +1,12 @@
 # Keep dependencies patched (feeds the pip-audit / Trivy / Grype gates with fixes)
+# DISABLED: open-pull-requests-limit: 0 on every entry turns off scheduled
+# version updates. Remove those lines to re-enable.
 version: 2
 updates:
   - package-ecosystem: pip
     directories: ["/ml/training", "/ml/inference", "/ml"]
     schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 0   # DISABLED: version updates off
     groups:
       ml-runtime:
         patterns: ["scikit-learn", "numpy", "joblib", "pandas"]   # must move together (pickle compatibility)
@@ -11,12 +14,15 @@ updates:
   - package-ecosystem: docker
     directories: ["/ml/inference", "/ml/training"]
     schedule: { interval: weekly }
+    open-pull-requests-limit: 0   # DISABLED: version updates off
     labels: [dependencies, security]
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
+    open-pull-requests-limit: 0   # DISABLED: version updates off
     labels: [dependencies, ci]
   - package-ecosystem: terraform
     directories: ["/terraform/global", "/terraform/stack"]
     schedule: { interval: weekly }
+    open-pull-requests-limit: 0   # DISABLED: version updates off
     labels: [dependencies, infrastructure]
